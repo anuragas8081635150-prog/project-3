@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attentiveness Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎓 Attentiveness Predictor</h1>
+
+        <form action="/predict" method="post">
+
+            <label>Eye Contact (0-10)</label>
+            <input type="number" name="eye_contact" required>
+
+            <label>Phone Use (Hours)</label>
+            <input type="number" name="phone_use" required>
+
+            <label>Write Notes (1 = Yes, 0 = No)</label>
+            <input type="number" name="write_notes" required>
+
+            <label>Talking Frequency</label>
+            <input type="number" name="talking" required>
+
+            <label>Yawning Count</label>
+            <input type="number" name="yawning" required>
+
+            <label>Posture</label>
+            <select name="posture">
+                <option value="good">Good</option>
+                <option value="average">Average</option>
+                <option value="poor">Poor</option>
+            </select>
+
+            <label>Attendance (%)</label>
+            <input type="number" name="attendance" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <h2>{{ prediction_text }}</h2>
+    </div>
+
+</body>
+</html>
